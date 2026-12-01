@@ -2,12 +2,12 @@
 /**
  * Builds the disclosure notice markup.
  *
- * @package WpAiDisclosure
+ * @package EvoluriseAiDisclosure
  */
 
 declare( strict_types=1 );
 
-namespace WpAiDisclosure;
+namespace EvoluriseAiDisclosure;
 
 /**
  * Renders the transparency notice and holds the default texts per language.
@@ -57,23 +57,23 @@ final class Notice {
 	 */
 	public static function render( string $text, string $position = self::POSITION_BOTTOM, string $link_url = '', string $link_text = '', bool $dismiss = true ): string {
 		$position = in_array( $position, array( self::POSITION_BOTTOM, self::POSITION_TOP, self::POSITION_INLINE ), true ) ? $position : self::POSITION_BOTTOM;
-		$id       = 'wp-ai-disclosure';
-		$classes  = 'wp-ai-disclosure wp-ai-disclosure--' . $position;
+		$id       = 'evolurise-ai-disclosure';
+		$classes  = 'evolurise-ai-disclosure evolurise-ai-disclosure--' . $position;
 
 		$body = nl2br( esc_html( $text ) );
 		if ( '' !== $link_url ) {
 			$label = '' !== $link_text ? $link_text : $link_url;
-			$body .= ' <a class="wp-ai-disclosure__link" href="' . esc_url( $link_url ) . '" rel="noopener">' . esc_html( $label ) . '</a>';
+			$body .= ' <a class="evolurise-ai-disclosure__link" href="' . esc_url( $link_url ) . '" rel="noopener">' . esc_html( $label ) . '</a>';
 		}
 
 		$button = '';
 		if ( $dismiss && self::POSITION_INLINE !== $position ) {
-			$button = '<button type="button" class="wp-ai-disclosure__dismiss" aria-label="' . esc_attr( self::dismiss_label() ) . '">&times;</button>';
+			$button = '<button type="button" class="evolurise-ai-disclosure__dismiss" aria-label="' . esc_attr( self::dismiss_label() ) . '">&times;</button>';
 		}
 
-		return '<div id="' . $id . '" class="' . esc_attr( $classes ) . '" role="note" aria-live="polite" data-wp-ai-disclosure="1">'
-			. '<span class="wp-ai-disclosure__icon" aria-hidden="true">AI</span>'
-			. '<span class="wp-ai-disclosure__text">' . $body . '</span>'
+		return '<div id="' . $id . '" class="' . esc_attr( $classes ) . '" role="note" aria-live="polite" data-evolurise-ai-disclosure="1">'
+			. '<span class="evolurise-ai-disclosure__icon" aria-hidden="true">AI</span>'
+			. '<span class="evolurise-ai-disclosure__text">' . $body . '</span>'
 			. $button
 			. '</div>';
 	}
@@ -83,7 +83,7 @@ final class Notice {
 	 */
 	private static function dismiss_label(): string {
 		if ( function_exists( '__' ) ) {
-			return __( 'Dismiss this notice', 'wp-ai-disclosure' );
+			return __( 'Dismiss this notice', 'evolurise-ai-disclosure' );
 		}
 		return 'Dismiss this notice';
 	}

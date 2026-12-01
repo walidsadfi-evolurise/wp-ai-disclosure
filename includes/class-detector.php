@@ -4,12 +4,12 @@
  *
  * Pure PHP, no WordPress dependency, so it is unit-testable and reusable.
  *
- * @package WpAiDisclosure
+ * @package EvoluriseAiDisclosure
  */
 
 declare( strict_types=1 );
 
-namespace WpAiDisclosure;
+namespace EvoluriseAiDisclosure;
 
 /**
  * Knows which AI assistant vendors exist, how to spot them in the page, and their labels.

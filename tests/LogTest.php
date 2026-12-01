@@ -1,12 +1,12 @@
 <?php
 declare( strict_types=1 );
 
-namespace WpAiDisclosure\Tests;
+namespace EvoluriseAiDisclosure\Tests;
 
 use Brain\Monkey;
 use Brain\Monkey\Functions;
 use PHPUnit\Framework\TestCase;
-use WpAiDisclosure\Log;
+use EvoluriseAiDisclosure\Log;
 
 final class LogTest extends TestCase {
 

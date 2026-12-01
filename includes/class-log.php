@@ -2,28 +2,28 @@
 /**
  * Impression counter. Stores one integer per day, nothing about visitors.
  *
- * @package WpAiDisclosure
+ * @package EvoluriseAiDisclosure
  */
 
 declare( strict_types=1 );
 
-namespace WpAiDisclosure;
+namespace EvoluriseAiDisclosure;
 
 /**
  * Daily counter of notice impressions, stored in one option, exported as CSV.
  */
 final class Log {
 
-	public const OPTION   = 'wp_ai_disclosure_log';
+	public const OPTION   = 'evolurise_ai_disclosure_log';
 	public const MAX_DAYS = 400;
 
 	/**
 	 * Hook the AJAX hit endpoint and the CSV export action.
 	 */
 	public static function init(): void {
-		add_action( 'wp_ajax_wp_ai_disclosure_hit', array( self::class, 'ajax_hit' ) );
-		add_action( 'wp_ajax_nopriv_wp_ai_disclosure_hit', array( self::class, 'ajax_hit' ) );
-		add_action( 'admin_post_wp_ai_disclosure_export', array( self::class, 'export' ) );
+		add_action( 'wp_ajax_evolurise_ai_disclosure_hit', array( self::class, 'ajax_hit' ) );
+		add_action( 'wp_ajax_nopriv_evolurise_ai_disclosure_hit', array( self::class, 'ajax_hit' ) );
+		add_action( 'admin_post_evolurise_ai_disclosure_export', array( self::class, 'export' ) );
 	}
 
 	/**
@@ -82,8 +82,8 @@ final class Log {
 	 * Stream the whole log as CSV (admin_post handler, admins only).
 	 */
 	public static function export(): void {
-		if ( ! current_user_can( 'manage_options' ) || ! check_admin_referer( 'wp_ai_disclosure_export' ) ) {
-			wp_die( esc_html__( 'Not allowed.', 'wp-ai-disclosure' ), '', array( 'response' => 403 ) );
+		if ( ! current_user_can( 'manage_options' ) || ! check_admin_referer( 'evolurise_ai_disclosure_export' ) ) {
+			wp_die( esc_html__( 'Not allowed.', 'evolurise-ai-disclosure' ), '', array( 'response' => 403 ) );
 		}
 		$log = self::all();
 		ksort( $log );

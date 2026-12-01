@@ -1,10 +1,10 @@
-=== AI Disclosure ===
-Contributors: walidsadfi
+=== Evolurise AI Disclosure ===
+Contributors: evolurise
 Tags: ai, chatbot, transparency, ai act, compliance
 Requires at least: 6.4
-Tested up to: 6.9
+Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.1.0
+Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,7 +17,7 @@ Article 50 of the EU AI Act requires that people are told when they interact wit
 * Detects Intercom, Crisp, Tidio, Drift, HubSpot, Zendesk, tawk.to, Freshchat, LiveChat, Brevo, Chatbase, Voiceflow, Botpress, Dialogflow Messenger, WPBot, AI Engine and Kognetiks.
 * Your own CSS selectors.
 * Banner (top/bottom) or inline placement, dismissible per session.
-* Block and `[ai_disclosure]` shortcode.
+* Block and `[evolurise_ai_disclosure]` shortcode.
 * Default text in EN, FR, DE, ES, IT, NL.
 * CSV export of daily impressions.
 
@@ -31,5 +31,8 @@ This plugin is not legal advice.
 
 == Changelog ==
 
+= 1.0.0 =
+* First release on WordPress.org. Prefix, text domain and shortcode renamed to `evolurise-ai-disclosure` / `[evolurise_ai_disclosure]`.
+
 = 0.1.0 =
-* Initial release.
+* Initial release (GitHub only).

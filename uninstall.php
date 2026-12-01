@@ -2,11 +2,11 @@
 /**
  * Remove options on uninstall.
  *
- * @package WpAiDisclosure
+ * @package EvoluriseAiDisclosure
  */
 
 if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 	exit;
 }
-delete_option( 'wp_ai_disclosure' );
-delete_option( 'wp_ai_disclosure_log' );
+delete_option( 'evolurise_ai_disclosure' );
+delete_option( 'evolurise_ai_disclosure_log' );

@@ -1,12 +1,12 @@
 <?php
 declare( strict_types=1 );
 
-namespace WpAiDisclosure\Tests;
+namespace EvoluriseAiDisclosure\Tests;
 
 use Brain\Monkey;
 use Brain\Monkey\Functions;
 use PHPUnit\Framework\TestCase;
-use WpAiDisclosure\Notice;
+use EvoluriseAiDisclosure\Notice;
 
 final class NoticeTest extends TestCase {
 
@@ -36,14 +36,14 @@ final class NoticeTest extends TestCase {
 		self::assertStringContainsString( 'aria-live="polite"', $html );
 		self::assertStringContainsString( '&lt;b&gt;AI&lt;/b&gt; &amp; &quot;quotes&quot;', $html );
 		self::assertStringNotContainsString( '<b>', $html );
-		self::assertStringContainsString( 'wp-ai-disclosure--bottom', $html );
-		self::assertStringContainsString( 'wp-ai-disclosure__dismiss', $html );
+		self::assertStringContainsString( 'evolurise-ai-disclosure--bottom', $html );
+		self::assertStringContainsString( 'evolurise-ai-disclosure__dismiss', $html );
 	}
 
 	public function test_inline_has_no_dismiss_and_unknown_position_falls_back(): void {
 		$html = Notice::render( 'x', 'inline' );
 		self::assertStringNotContainsString( '__dismiss', $html );
-		self::assertStringContainsString( 'wp-ai-disclosure--bottom', Notice::render( 'x', 'sideways' ) );
+		self::assertStringContainsString( 'evolurise-ai-disclosure--bottom', Notice::render( 'x', 'sideways' ) );
 	}
 
 	public function test_link_is_rendered_and_javascript_urls_are_dropped(): void {

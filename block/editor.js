@@ -1,19 +1,19 @@
 ( function ( blocks, element, blockEditor, components, i18n ) {
 	var el = element.createElement;
 	var __ = i18n.__;
-	blocks.registerBlockType( 'wp-ai-disclosure/notice', {
+	blocks.registerBlockType( 'evolurise-ai-disclosure/notice', {
 		edit: function ( props ) {
-			var blockProps = blockEditor.useBlockProps( { className: 'wp-ai-disclosure wp-ai-disclosure--inline' } );
+			var blockProps = blockEditor.useBlockProps( { className: 'evolurise-ai-disclosure evolurise-ai-disclosure--inline' } );
 			return el(
 				'div',
 				blockProps,
-				el( 'span', { className: 'wp-ai-disclosure__icon', 'aria-hidden': 'true' }, 'AI' ),
+				el( 'span', { className: 'evolurise-ai-disclosure__icon', 'aria-hidden': 'true' }, 'AI' ),
 				el( blockEditor.RichText, {
 					tagName: 'span',
-					className: 'wp-ai-disclosure__text',
+					className: 'evolurise-ai-disclosure__text',
 					value: props.attributes.text,
 					allowedFormats: [],
-					placeholder: __( 'Leave empty to use the site-wide notice text', 'wp-ai-disclosure' ),
+					placeholder: __( 'Leave empty to use the site-wide notice text', 'evolurise-ai-disclosure' ),
 					onChange: function ( v ) { props.setAttributes( { text: v } ); }
 				} )
 			);

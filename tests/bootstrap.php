@@ -2,7 +2,7 @@
 /**
  * PHPUnit bootstrap: Brain Monkey replaces WordPress functions.
  *
- * @package WpAiDisclosure
+ * @package EvoluriseAiDisclosure
  */
 
 declare( strict_types=1 );
@@ -10,10 +10,10 @@ declare( strict_types=1 );
 require_once dirname( __DIR__ ) . '/vendor/autoload.php';
 
 define( 'ABSPATH', '/tmp/' );
-define( 'WP_AI_DISCLOSURE_VERSION', '0.0.0-test' );
-define( 'WP_AI_DISCLOSURE_FILE', dirname( __DIR__ ) . '/wp-ai-disclosure.php' );
-define( 'WP_AI_DISCLOSURE_DIR', dirname( __DIR__ ) . '/' );
-define( 'WP_AI_DISCLOSURE_URL', 'https://example.test/wp-content/plugins/wp-ai-disclosure/' );
+define( 'EVOLURISE_AI_DISCLOSURE_VERSION', '0.0.0-test' );
+define( 'EVOLURISE_AI_DISCLOSURE_FILE', dirname( __DIR__ ) . '/evolurise-ai-disclosure.php' );
+define( 'EVOLURISE_AI_DISCLOSURE_DIR', dirname( __DIR__ ) . '/' );
+define( 'EVOLURISE_AI_DISCLOSURE_URL', 'https://example.test/wp-content/plugins/evolurise-ai-disclosure/' );
 
 require_once dirname( __DIR__ ) . '/includes/class-detector.php';
 require_once dirname( __DIR__ ) . '/includes/class-notice.php';

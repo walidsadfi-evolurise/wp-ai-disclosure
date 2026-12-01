@@ -1,10 +1,10 @@
 <?php
 declare( strict_types=1 );
 
-namespace WpAiDisclosure\Tests;
+namespace EvoluriseAiDisclosure\Tests;
 
 use PHPUnit\Framework\TestCase;
-use WpAiDisclosure\Detector;
+use EvoluriseAiDisclosure\Detector;
 
 final class DetectorTest extends TestCase {
 
