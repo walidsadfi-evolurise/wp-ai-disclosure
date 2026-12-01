@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
-<ruleset name="wp-ai-disclosure">
+<ruleset name="evolurise-ai-disclosure">
   <description>WordPress coding standards for the AI Disclosure plugin.</description>
-  <file>wp-ai-disclosure.php</file>
+  <file>evolurise-ai-disclosure.php</file>
   <file>uninstall.php</file>
   <file>includes</file>
   <arg name="extensions" value="php"/>
@@ -16,10 +16,10 @@
   </rule>
   <rule ref="PHPCompatibilityWP"/>
   <rule ref="WordPress.WP.I18n">
-    <properties><property name="text_domain" type="array"><element value="wp-ai-disclosure"/></property></properties>
+    <properties><property name="text_domain" type="array"><element value="evolurise-ai-disclosure"/></property></properties>
   </rule>
   <rule ref="WordPress.NamingConventions.PrefixAllGlobals">
-    <properties><property name="prefixes" type="array"><element value="wp_ai_disclosure"/><element value="WP_AI_DISCLOSURE"/><element value="WpAiDisclosure"/></property></properties>
+    <properties><property name="prefixes" type="array"><element value="evolurise_ai_disclosure"/><element value="EVOLURISE_AI_DISCLOSURE"/><element value="EvoluriseAiDisclosure"/></property></properties>
   </rule>
   <rule ref="WordPress.Files.FileName">
     <properties><property name="strict_class_file_names" value="false"/></properties>

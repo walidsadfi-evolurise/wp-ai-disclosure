@@ -1,5 +1,5 @@
 {
-  "name": "walidsadfi/wp-ai-disclosure",
+  "name": "walidsadfi/evolurise-ai-disclosure",
   "description": "EU AI Act (art. 50) transparency notice for chatbots and AI-assisted forms on WordPress.",
   "type": "wordpress-plugin",
   "license": "GPL-2.0-or-later",
@@ -17,7 +17,7 @@
     "allow-plugins": { "dealerdirect/phpcodesniffer-composer-installer": true },
     "sort-packages": true
   },
-  "autoload-dev": { "psr-4": { "WpAiDisclosure\\Tests\\": "tests/" } },
+  "autoload-dev": { "psr-4": { "EvoluriseAiDisclosure\\Tests\\": "tests/" } },
   "scripts": {
     "lint": "phpcs",
     "lint:fix": "phpcbf",

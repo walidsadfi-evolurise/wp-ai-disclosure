@@ -38,10 +38,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build distributable zip
         run: |
-          mkdir -p dist/wp-ai-disclosure
-          cp -r wp-ai-disclosure.php uninstall.php readme.txt LICENSE includes assets block languages dist/wp-ai-disclosure/
-          cd dist && zip -qr wp-ai-disclosure.zip wp-ai-disclosure
+          mkdir -p dist/evolurise-ai-disclosure
+          cp -r evolurise-ai-disclosure.php uninstall.php readme.txt LICENSE includes assets block languages dist/evolurise-ai-disclosure/
+          cd dist && zip -qr evolurise-ai-disclosure.zip evolurise-ai-disclosure
       - uses: actions/upload-artifact@v4
         with:
-          name: wp-ai-disclosure
-          path: dist/wp-ai-disclosure.zip
+          name: evolurise-ai-disclosure
+          path: dist/evolurise-ai-disclosure.zip

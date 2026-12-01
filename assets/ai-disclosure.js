@@ -13,12 +13,12 @@
 	function logHit() {
 		if ( ! cfg.ajaxUrl || ! navigator.sendBeacon ) { return; }
 		var data = new FormData();
-		data.append( 'action', 'wp_ai_disclosure_hit' );
+		data.append( 'action', 'evolurise_ai_disclosure_hit' );
 		navigator.sendBeacon( cfg.ajaxUrl, data );
 	}
 
 	function mount( anchor ) {
-		if ( shown || dismissed() || document.getElementById( 'wp-ai-disclosure' ) ) { return; }
+		if ( shown || dismissed() || document.getElementById( 'evolurise-ai-disclosure' ) ) { return; }
 		var tpl = document.createElement( 'template' );
 		tpl.innerHTML = cfg.html.trim();
 		var node = tpl.content.firstElementChild;
@@ -28,7 +28,7 @@
 		} else {
 			document.body.appendChild( node );
 		}
-		var btn = node.querySelector( '.wp-ai-disclosure__dismiss' );
+		var btn = node.querySelector( '.evolurise-ai-disclosure__dismiss' );
 		if ( btn ) {
 			btn.addEventListener( 'click', function () {
 				node.remove();
@@ -50,7 +50,7 @@
 	}
 
 	function serverDetected() {
-		var tag = document.getElementById( 'wp-ai-disclosure-detected' );
+		var tag = document.getElementById( 'evolurise-ai-disclosure-detected' );
 		if ( ! tag ) { return false; }
 		try { return JSON.parse( tag.textContent || '[]' ).length > 0; } catch ( e ) { return false; }
 	}

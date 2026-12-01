@@ -2,12 +2,12 @@
 /**
  * Public side: assets, auto-detection, shortcode and block.
  *
- * @package WpAiDisclosure
+ * @package EvoluriseAiDisclosure
  */
 
 declare( strict_types=1 );
 
-namespace WpAiDisclosure;
+namespace EvoluriseAiDisclosure;
 
 /**
  * Front-end wiring: assets, footer detection payload, shortcode and block.
@@ -20,7 +20,7 @@ final class Frontend {
 	public static function init(): void {
 		add_action( 'wp_enqueue_scripts', array( self::class, 'assets' ) );
 		add_action( 'wp_footer', array( self::class, 'footer' ), 99 );
-		add_shortcode( 'ai_disclosure', array( self::class, 'shortcode' ) );
+		add_shortcode( 'evolurise_ai_disclosure', array( self::class, 'shortcode' ) );
 		add_action( 'init', array( self::class, 'block' ) );
 	}
 
@@ -65,8 +65,8 @@ final class Frontend {
 		if ( empty( $o['enabled'] ) || is_admin() ) {
 			return;
 		}
-		wp_register_style( 'wp-ai-disclosure', WP_AI_DISCLOSURE_URL . 'assets/ai-disclosure.css', array(), WP_AI_DISCLOSURE_VERSION );
-		wp_register_script( 'wp-ai-disclosure', WP_AI_DISCLOSURE_URL . 'assets/ai-disclosure.js', array(), WP_AI_DISCLOSURE_VERSION, array( 'strategy' => 'defer' ) );
+		wp_register_style( 'evolurise-ai-disclosure', EVOLURISE_AI_DISCLOSURE_URL . 'assets/ai-disclosure.css', array(), EVOLURISE_AI_DISCLOSURE_VERSION );
+		wp_register_script( 'evolurise-ai-disclosure', EVOLURISE_AI_DISCLOSURE_URL . 'assets/ai-disclosure.js', array(), EVOLURISE_AI_DISCLOSURE_VERSION, array( 'strategy' => 'defer' ) );
 
 		$selectors = array_values( self::enabled_vendor_selectors() );
 		foreach ( array_filter( array_map( 'trim', explode( "\n", (string) $o['selectors'] ) ) ) as $extra ) {
@@ -74,7 +74,7 @@ final class Frontend {
 		}
 
 		wp_localize_script(
-			'wp-ai-disclosure',
+			'evolurise-ai-disclosure',
 			'wpAiDisclosure',
 			array(
 				'mode'        => (string) $o['mode'],
@@ -85,8 +85,8 @@ final class Frontend {
 				'html'        => Notice::render( Settings::text(), (string) $o['position'], (string) $o['link_url'], (string) $o['link_text'], (bool) $o['dismissible'] ),
 			)
 		);
-		wp_enqueue_style( 'wp-ai-disclosure' );
-		wp_enqueue_script( 'wp-ai-disclosure' );
+		wp_enqueue_style( 'evolurise-ai-disclosure' );
+		wp_enqueue_script( 'evolurise-ai-disclosure' );
 	}
 
 	/**
@@ -103,11 +103,11 @@ final class Frontend {
 		if ( empty( $found ) ) {
 			return;
 		}
-		echo '<script id="wp-ai-disclosure-detected" type="application/json">' . wp_json_encode( array_keys( $found ) ) . '</script>' . "\n";
+		echo '<script id="evolurise-ai-disclosure-detected" type="application/json">' . wp_json_encode( array_keys( $found ) ) . '</script>' . "\n";
 	}
 
 	/**
-	 * [ai_disclosure text="..." position="inline"]
+	 * [evolurise_ai_disclosure text="..." position="inline"]
 	 *
 	 * @param array<string, string>|string $atts Shortcode attributes.
 	 */
@@ -119,7 +119,7 @@ final class Frontend {
 				'position' => Notice::POSITION_INLINE,
 			),
 			is_array( $atts ) ? $atts : array(),
-			'ai_disclosure'
+			'evolurise_ai_disclosure'
 		);
 		$text = '' !== trim( (string) $atts['text'] ) ? (string) $atts['text'] : Settings::text();
 		return Notice::render( $text, (string) $atts['position'], (string) $o['link_url'], (string) $o['link_text'], false );
@@ -133,7 +133,7 @@ final class Frontend {
 			return;
 		}
 		register_block_type(
-			WP_AI_DISCLOSURE_DIR . 'block',
+			EVOLURISE_AI_DISCLOSURE_DIR . 'block',
 			array(
 				'render_callback' => static function ( array $attributes ): string {
 					return self::shortcode( array( 'text' => (string) ( $attributes['text'] ?? '' ) ) );

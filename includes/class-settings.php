@@ -2,19 +2,19 @@
 /**
  * Settings page (Settings > AI Disclosure) and option access.
  *
- * @package WpAiDisclosure
+ * @package EvoluriseAiDisclosure
  */
 
 declare( strict_types=1 );
 
-namespace WpAiDisclosure;
+namespace EvoluriseAiDisclosure;
 
 /**
  * Plugin options: defaults, sanitisation and the settings page.
  */
 final class Settings {
 
-	public const OPTION = 'wp_ai_disclosure';
+	public const OPTION = 'evolurise_ai_disclosure';
 
 	/**
 	 * Option defaults used on activation and as the sanitiser's baseline.
@@ -42,7 +42,7 @@ final class Settings {
 	public static function init(): void {
 		add_action( 'admin_menu', array( self::class, 'menu' ) );
 		add_action( 'admin_init', array( self::class, 'register' ) );
-		add_filter( 'plugin_action_links_' . plugin_basename( WP_AI_DISCLOSURE_FILE ), array( self::class, 'action_links' ) );
+		add_filter( 'plugin_action_links_' . plugin_basename( EVOLURISE_AI_DISCLOSURE_FILE ), array( self::class, 'action_links' ) );
 	}
 
 	/**
@@ -82,7 +82,7 @@ final class Settings {
 	 * @return string[]
 	 */
 	public static function action_links( array $links ): array {
-		array_unshift( $links, '<a href="' . esc_url( admin_url( 'options-general.php?page=wp-ai-disclosure' ) ) . '">' . esc_html__( 'Settings', 'wp-ai-disclosure' ) . '</a>' );
+		array_unshift( $links, '<a href="' . esc_url( admin_url( 'options-general.php?page=evolurise-ai-disclosure' ) ) . '">' . esc_html__( 'Settings', 'evolurise-ai-disclosure' ) . '</a>' );
 		return $links;
 	}
 
@@ -91,10 +91,10 @@ final class Settings {
 	 */
 	public static function menu(): void {
 		add_options_page(
-			__( 'AI Disclosure', 'wp-ai-disclosure' ),
-			__( 'AI Disclosure', 'wp-ai-disclosure' ),
+			__( 'AI Disclosure', 'evolurise-ai-disclosure' ),
+			__( 'AI Disclosure', 'evolurise-ai-disclosure' ),
 			'manage_options',
-			'wp-ai-disclosure',
+			'evolurise-ai-disclosure',
 			array( self::class, 'page' )
 		);
 	}
@@ -104,7 +104,7 @@ final class Settings {
 	 */
 	public static function register(): void {
 		register_setting(
-			'wp_ai_disclosure',
+			'evolurise_ai_disclosure',
 			self::OPTION,
 			array(
 				'type'              => 'array',
@@ -170,77 +170,77 @@ final class Settings {
 		$counts  = Log::last_days( 30 );
 		?>
 		<div class="wrap">
-			<h1><?php esc_html_e( 'AI Disclosure', 'wp-ai-disclosure' ); ?></h1>
-			<p><?php esc_html_e( 'Article 50 of the EU AI Act requires that people are told when they interact with an AI system, unless it is obvious. This plugin shows a short notice next to chat widgets and AI-assisted forms and counts how often it was displayed, so you can prove it.', 'wp-ai-disclosure' ); ?></p>
+			<h1><?php esc_html_e( 'AI Disclosure', 'evolurise-ai-disclosure' ); ?></h1>
+			<p><?php esc_html_e( 'Article 50 of the EU AI Act requires that people are told when they interact with an AI system, unless it is obvious. This plugin shows a short notice next to chat widgets and AI-assisted forms and counts how often it was displayed, so you can prove it.', 'evolurise-ai-disclosure' ); ?></p>
 			<form method="post" action="options.php">
-				<?php settings_fields( 'wp_ai_disclosure' ); ?>
+				<?php settings_fields( 'evolurise_ai_disclosure' ); ?>
 				<table class="form-table" role="presentation">
 					<tr>
-						<th scope="row"><?php esc_html_e( 'Enable', 'wp-ai-disclosure' ); ?></th>
-						<td><label><input type="checkbox" name="<?php echo esc_attr( self::OPTION ); ?>[enabled]" value="1" <?php checked( $o['enabled'] ); ?>> <?php esc_html_e( 'Show the notice on the public site', 'wp-ai-disclosure' ); ?></label></td>
+						<th scope="row"><?php esc_html_e( 'Enable', 'evolurise-ai-disclosure' ); ?></th>
+						<td><label><input type="checkbox" name="<?php echo esc_attr( self::OPTION ); ?>[enabled]" value="1" <?php checked( $o['enabled'] ); ?>> <?php esc_html_e( 'Show the notice on the public site', 'evolurise-ai-disclosure' ); ?></label></td>
 					</tr>
 					<tr>
-						<th scope="row"><?php esc_html_e( 'When to show', 'wp-ai-disclosure' ); ?></th>
+						<th scope="row"><?php esc_html_e( 'When to show', 'evolurise-ai-disclosure' ); ?></th>
 						<td>
 							<fieldset>
-								<label><input type="radio" name="<?php echo esc_attr( self::OPTION ); ?>[mode]" value="auto" <?php checked( $o['mode'], 'auto' ); ?>> <?php esc_html_e( 'Automatically, when a known chat widget or a selected CSS selector is found on the page', 'wp-ai-disclosure' ); ?></label><br>
-								<label><input type="radio" name="<?php echo esc_attr( self::OPTION ); ?>[mode]" value="always" <?php checked( $o['mode'], 'always' ); ?>> <?php esc_html_e( 'On every page', 'wp-ai-disclosure' ); ?></label><br>
-								<label><input type="radio" name="<?php echo esc_attr( self::OPTION ); ?>[mode]" value="manual" <?php checked( $o['mode'], 'manual' ); ?>> <?php esc_html_e( 'Only where the block or the [ai_disclosure] shortcode is placed', 'wp-ai-disclosure' ); ?></label>
+								<label><input type="radio" name="<?php echo esc_attr( self::OPTION ); ?>[mode]" value="auto" <?php checked( $o['mode'], 'auto' ); ?>> <?php esc_html_e( 'Automatically, when a known chat widget or a selected CSS selector is found on the page', 'evolurise-ai-disclosure' ); ?></label><br>
+								<label><input type="radio" name="<?php echo esc_attr( self::OPTION ); ?>[mode]" value="always" <?php checked( $o['mode'], 'always' ); ?>> <?php esc_html_e( 'On every page', 'evolurise-ai-disclosure' ); ?></label><br>
+								<label><input type="radio" name="<?php echo esc_attr( self::OPTION ); ?>[mode]" value="manual" <?php checked( $o['mode'], 'manual' ); ?>> <?php esc_html_e( 'Only where the block or the [evolurise_ai_disclosure] shortcode is placed', 'evolurise-ai-disclosure' ); ?></label>
 							</fieldset>
 						</td>
 					</tr>
 					<tr>
-						<th scope="row"><label for="wpaid-text"><?php esc_html_e( 'Notice text', 'wp-ai-disclosure' ); ?></label></th>
+						<th scope="row"><label for="evoaid-text"><?php esc_html_e( 'Notice text', 'evolurise-ai-disclosure' ); ?></label></th>
 						<td>
-							<textarea id="wpaid-text" name="<?php echo esc_attr( self::OPTION ); ?>[text]" rows="3" class="large-text" placeholder="<?php echo esc_attr( Notice::default_text_for_locale( determine_locale() ) ); ?>"><?php echo esc_textarea( (string) $o['text'] ); ?></textarea>
-							<p class="description"><?php esc_html_e( 'Leave empty to use the default text for the site language.', 'wp-ai-disclosure' ); ?></p>
+							<textarea id="evoaid-text" name="<?php echo esc_attr( self::OPTION ); ?>[text]" rows="3" class="large-text" placeholder="<?php echo esc_attr( Notice::default_text_for_locale( determine_locale() ) ); ?>"><?php echo esc_textarea( (string) $o['text'] ); ?></textarea>
+							<p class="description"><?php esc_html_e( 'Leave empty to use the default text for the site language.', 'evolurise-ai-disclosure' ); ?></p>
 						</td>
 					</tr>
 					<tr>
-						<th scope="row"><?php esc_html_e( 'Position', 'wp-ai-disclosure' ); ?></th>
+						<th scope="row"><?php esc_html_e( 'Position', 'evolurise-ai-disclosure' ); ?></th>
 						<td>
 							<select name="<?php echo esc_attr( self::OPTION ); ?>[position]">
-								<option value="bottom" <?php selected( $o['position'], 'bottom' ); ?>><?php esc_html_e( 'Bottom banner', 'wp-ai-disclosure' ); ?></option>
-								<option value="top" <?php selected( $o['position'], 'top' ); ?>><?php esc_html_e( 'Top banner', 'wp-ai-disclosure' ); ?></option>
-								<option value="inline" <?php selected( $o['position'], 'inline' ); ?>><?php esc_html_e( 'Inline, next to the widget (needs a selector)', 'wp-ai-disclosure' ); ?></option>
+								<option value="bottom" <?php selected( $o['position'], 'bottom' ); ?>><?php esc_html_e( 'Bottom banner', 'evolurise-ai-disclosure' ); ?></option>
+								<option value="top" <?php selected( $o['position'], 'top' ); ?>><?php esc_html_e( 'Top banner', 'evolurise-ai-disclosure' ); ?></option>
+								<option value="inline" <?php selected( $o['position'], 'inline' ); ?>><?php esc_html_e( 'Inline, next to the widget (needs a selector)', 'evolurise-ai-disclosure' ); ?></option>
 							</select>
-							<br><label><input type="checkbox" name="<?php echo esc_attr( self::OPTION ); ?>[dismissible]" value="1" <?php checked( $o['dismissible'] ); ?>> <?php esc_html_e( 'Visitors can dismiss the banner for the session', 'wp-ai-disclosure' ); ?></label>
+							<br><label><input type="checkbox" name="<?php echo esc_attr( self::OPTION ); ?>[dismissible]" value="1" <?php checked( $o['dismissible'] ); ?>> <?php esc_html_e( 'Visitors can dismiss the banner for the session', 'evolurise-ai-disclosure' ); ?></label>
 						</td>
 					</tr>
 					<tr>
-						<th scope="row"><?php esc_html_e( 'Learn more link', 'wp-ai-disclosure' ); ?></th>
+						<th scope="row"><?php esc_html_e( 'Learn more link', 'evolurise-ai-disclosure' ); ?></th>
 						<td>
 							<input type="url" name="<?php echo esc_attr( self::OPTION ); ?>[link_url]" value="<?php echo esc_attr( (string) $o['link_url'] ); ?>" class="regular-text" placeholder="https://">
-							<input type="text" name="<?php echo esc_attr( self::OPTION ); ?>[link_text]" value="<?php echo esc_attr( (string) $o['link_text'] ); ?>" class="regular-text" placeholder="<?php esc_attr_e( 'How we use AI', 'wp-ai-disclosure' ); ?>">
+							<input type="text" name="<?php echo esc_attr( self::OPTION ); ?>[link_text]" value="<?php echo esc_attr( (string) $o['link_text'] ); ?>" class="regular-text" placeholder="<?php esc_attr_e( 'How we use AI', 'evolurise-ai-disclosure' ); ?>">
 						</td>
 					</tr>
 					<tr>
-						<th scope="row"><?php esc_html_e( 'Detected widgets', 'wp-ai-disclosure' ); ?></th>
+						<th scope="row"><?php esc_html_e( 'Detected widgets', 'evolurise-ai-disclosure' ); ?></th>
 						<td>
 							<?php foreach ( $vendors as $id => $label ) : ?>
 								<label style="display:inline-block;min-width:12em"><input type="checkbox" name="<?php echo esc_attr( self::OPTION ); ?>[vendors][]" value="<?php echo esc_attr( $id ); ?>" <?php checked( in_array( $id, (array) $o['vendors'], true ) ); ?>> <?php echo esc_html( $label ); ?></label>
 							<?php endforeach; ?>
-							<p class="description"><?php esc_html_e( 'The notice appears automatically when one of these widgets is loaded on a page.', 'wp-ai-disclosure' ); ?></p>
+							<p class="description"><?php esc_html_e( 'The notice appears automatically when one of these widgets is loaded on a page.', 'evolurise-ai-disclosure' ); ?></p>
 						</td>
 					</tr>
 					<tr>
-						<th scope="row"><label for="wpaid-selectors"><?php esc_html_e( 'Extra CSS selectors', 'wp-ai-disclosure' ); ?></label></th>
+						<th scope="row"><label for="evoaid-selectors"><?php esc_html_e( 'Extra CSS selectors', 'evolurise-ai-disclosure' ); ?></label></th>
 						<td>
-							<textarea id="wpaid-selectors" name="<?php echo esc_attr( self::OPTION ); ?>[selectors]" rows="3" class="large-text" placeholder="#my-assistant&#10;form.ai-generated"><?php echo esc_textarea( (string) $o['selectors'] ); ?></textarea>
-							<p class="description"><?php esc_html_e( 'One per line. When an element matches, the notice is shown (and anchored to it in inline mode).', 'wp-ai-disclosure' ); ?></p>
+							<textarea id="evoaid-selectors" name="<?php echo esc_attr( self::OPTION ); ?>[selectors]" rows="3" class="large-text" placeholder="#my-assistant&#10;form.ai-generated"><?php echo esc_textarea( (string) $o['selectors'] ); ?></textarea>
+							<p class="description"><?php esc_html_e( 'One per line. When an element matches, the notice is shown (and anchored to it in inline mode).', 'evolurise-ai-disclosure' ); ?></p>
 						</td>
 					</tr>
 					<tr>
-						<th scope="row"><?php esc_html_e( 'Audit trail', 'wp-ai-disclosure' ); ?></th>
+						<th scope="row"><?php esc_html_e( 'Audit trail', 'evolurise-ai-disclosure' ); ?></th>
 						<td>
-							<label><input type="checkbox" name="<?php echo esc_attr( self::OPTION ); ?>[log_enabled]" value="1" <?php checked( $o['log_enabled'] ); ?>> <?php esc_html_e( 'Count daily impressions (no personal data stored)', 'wp-ai-disclosure' ); ?></label>
+							<label><input type="checkbox" name="<?php echo esc_attr( self::OPTION ); ?>[log_enabled]" value="1" <?php checked( $o['log_enabled'] ); ?>> <?php esc_html_e( 'Count daily impressions (no personal data stored)', 'evolurise-ai-disclosure' ); ?></label>
 							<?php if ( ! empty( $counts ) ) : ?>
 								<p class="description">
 									<?php
 									/* translators: 1: number of impressions, 2: number of days */
-									echo esc_html( sprintf( __( '%1$s impressions over the last %2$d days.', 'wp-ai-disclosure' ), number_format_i18n( array_sum( $counts ) ), count( $counts ) ) );
+									echo esc_html( sprintf( __( '%1$s impressions over the last %2$d days.', 'evolurise-ai-disclosure' ), number_format_i18n( array_sum( $counts ) ), count( $counts ) ) );
 									?>
-									<a href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=wp_ai_disclosure_export' ), 'wp_ai_disclosure_export' ) ); ?>"><?php esc_html_e( 'Export CSV', 'wp-ai-disclosure' ); ?></a>
+									<a href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=evolurise_ai_disclosure_export' ), 'evolurise_ai_disclosure_export' ) ); ?>"><?php esc_html_e( 'Export CSV', 'evolurise-ai-disclosure' ); ?></a>
 								</p>
 							<?php endif; ?>
 						</td>
@@ -248,7 +248,7 @@ final class Settings {
 				</table>
 				<?php submit_button(); ?>
 			</form>
-			<p class="description"><?php esc_html_e( 'This plugin helps you display a transparency notice. It is not legal advice; check the exact wording with your counsel.', 'wp-ai-disclosure' ); ?></p>
+			<p class="description"><?php esc_html_e( 'This plugin helps you display a transparency notice. It is not legal advice; check the exact wording with your counsel.', 'evolurise-ai-disclosure' ); ?></p>
 		</div>
 		<?php
 	}
